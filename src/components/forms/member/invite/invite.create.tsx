@@ -55,10 +55,8 @@ export const MemberInviteCreateForm = () => {
           .member!.createInvite(values)
           .then(async (token) => {
             if (!token) return showFail();
-            // console.log(makeUrl(pathToInvite, token));
             const url = makeTgUrl(pathToInvite, token, bot);
-            await navigator.clipboard.writeText(url);
-            return showSuccess();
+            await navigator.clipboard.writeText(url).then(() => showSuccess());
           })
           .catch(() => {});
       }}

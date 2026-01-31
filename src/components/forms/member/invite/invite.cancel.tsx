@@ -11,6 +11,8 @@ import { useStyles } from './invite.styles';
 const pathToInvite = RoutesMap.NET.INVITE;
 const showSuccess = () => modalService.showMessage(MessagesMap.MEMBER_INVITE_CANCEL);
 const showFail = () => modalService.showError(MessagesMap.MEMBER_INVITE_CANCEL_FAIL);
+const showCopySuccess = () => modalService.showMessage(MessagesMap.MEMBER_INVITE_CREATE);
+const showCopyFail = () => modalService.showMessage(MessagesMap.MEMBER_INVITE_COPY_FAIL);
 
 const handleCancel = () => {
   app.net.state
@@ -19,16 +21,27 @@ const handleCancel = () => {
     .catch(() => {});
 };
 
+const handleCopy = (url: string) => {
+  navigator.clipboard
+    .writeText(url)
+    .then(() => showCopySuccess())
+    .catch(() => showCopyFail());
+};
+
 export const MemberInviteCancelForm: FC = () => {
   const { buttons } = useStyles();
   const { member, bot } = app.getState();
   const memberData = member?.getMember();
-  // const inviteUrl = makeUrl(pathToInvite, member!.token || '');
   const inviteUrl = makeTgUrl(pathToInvite, memberData!.token || '', bot);
+
   return (
     <>
       <InputSimple label="Запрошення" defaultValue={inviteUrl} contentEditable={false} />
       <div className={buttons}>
+        <Button btnType="primary" onClick={() => handleCopy(inviteUrl)}>
+          копіювати
+        </Button>
+        <div />
         <Button btnType="secondary" onClick={handleCancel}>
           скасувати
         </Button>
