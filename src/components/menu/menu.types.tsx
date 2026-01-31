@@ -1,4 +1,4 @@
-import { UserStatusKeys } from '@server/types/types';
+import { UserStatusKey } from '@server/types/types';
 import { ICONS } from '@components/icon/icons';
 
 export interface IMenuItem {
@@ -6,7 +6,7 @@ export interface IMenuItem {
   href: string;
   end?: boolean;
   icon: ICONS;
-  allowForUser: UserStatusKeys | UserStatusKeys[];
+  allowForUser: UserStatusKey | UserStatusKey[];
   forTg?: boolean; // default: true
   notification?: boolean;
 }

@@ -7,31 +7,31 @@ export const MENU_ITEMS: IMenuItem[] = [
     label: `Про ${PROJECT_NAME}`,
     href: RoutesMap.ABOUT,
     icon: 'about',
-    allowForUser: 'NOT_LOGGEDIN',
+    allowForUser: 'NOT_LOGGED_IN',
   },
   {
     label: `Довідка`,
     href: RoutesMap.HELP,
     icon: 'create',
-    allowForUser: 'NOT_LOGGEDIN',
+    allowForUser: 'NOT_LOGGED_IN',
   },
   {
     label: `Контакти`,
     href: RoutesMap.CONTACTS,
     icon: 'message',
-    allowForUser: 'NOT_LOGGEDIN',
+    allowForUser: 'NOT_LOGGED_IN',
   },
   {
     label: 'Підписка',
     href: RoutesMap.SUBSCRIPTION,
     icon: 'board',
-    allowForUser: ['LOGGEDIN'],
+    allowForUser: ['LOGGED_IN'],
   },
   {
     label: `Спільнота`,
     href: RoutesMap.NET.INDEX,
     icon: 'net',
-    allowForUser: 'LOGGEDIN',
+    allowForUser: 'LOGGED_IN',
   },
 ];
 
@@ -40,13 +40,13 @@ export const MENU_NET_ITEMS: IMenuItem[] = [
     label: 'Підписка',
     href: RoutesMap.SUBSCRIPTION,
     icon: 'board',
-    allowForUser: ['LOGGEDIN'],
+    allowForUser: ['LOGGED_IN'],
   },
   {
     label: 'Спільнота',
     href: RoutesMap.NET.INDEX,
     icon: 'net',
-    allowForUser: ['LOGGEDIN'],
+    allowForUser: ['LOGGED_IN'],
   },
 ];
 

@@ -9,8 +9,8 @@ const createNetMenuFilter = () => {
   return (netMeuItem: IMenuItem) => {
     const { allowForUser, forTg } = netMeuItem;
     if (!tg || forTg !== false) {
-      if (Array.isArray(allowForUser)) return allowForUser.includes(userStatus || status);
-      if (T.USER_STATUS_MAP[allowForUser] <= T.USER_STATUS_MAP[userStatus || status]) return true;
+      if (Array.isArray(allowForUser)) return allowForUser.includes(userStatus);
+      if (T.USER_STATUS_MAP[allowForUser] <= T.USER_STATUS_MAP[userStatus]) return true;
     }
     if (IS_DEV && allowForUser === 'DEV') return true;
     return false;
